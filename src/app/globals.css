@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* Palette taken from the FAITH Student Council logo: warm black, ember orange, leaf green, gold ring. */
+:root {
+  --bg: #0b0906;
+  --surface: #15120d;
+  --line: #2b251c;
+  --ink: #f6f1e7;
+  --muted: #a69f92;
+  --accent: #8fdc4a; /* leaf green */
+  --gold: #e2a948; /* ring */
+  --ember: #e0601b; /* background glow */
+  --danger: #ff6b5b;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-gold: var(--gold);
+  --color-ember: var(--ember);
+  --color-danger: var(--danger);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Static logo-style glows (fixed layer, since iOS ignores background-attachment: fixed). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at -10% -15%, color-mix(in srgb, var(--ember) 22%, transparent), transparent 70%),
+    radial-gradient(55rem 40rem at 110% 115%, color-mix(in srgb, #2fa82a 22%, transparent), transparent 70%);
+}
+
+@utility field {
+  @apply w-full h-11 rounded-xl border border-line bg-surface px-3.5 text-[15px] text-ink placeholder:text-muted outline-none transition-colors focus:border-accent focus:ring-4 focus:ring-accent/15;
+}
+
+@utility btn {
+  @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30 disabled:opacity-50;
+}
+
+/* Leaf-green gradient button, dark text for contrast. */
+@utility btn-primary {
+  background-image: linear-gradient(180deg, #b5e550, #4cbf2e);
+  color: var(--bg);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 0 0 1px rgb(0 0 0 / 0.2);
+  &:hover { filter: brightness(1.07); }
+}
+
+/* Gold ring → ember, like the logo's rim. */
+@utility text-brand {
+  background-image: linear-gradient(90deg, #f3c97a, var(--gold) 45%, var(--ember));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glass card with a faint gold top edge. */
+@utility card {
+  @apply rounded-2xl border border-line;
+  background:
+    linear-gradient(180deg, rgb(226 169 72 / 0.06), transparent 40%),
+    color-mix(in srgb, var(--surface) 88%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
