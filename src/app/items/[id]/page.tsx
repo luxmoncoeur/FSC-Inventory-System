@@ -14,7 +14,7 @@ export default async function ItemPage({ params }: PageProps<"/items/[id]">) {
   const event = events.find((e) => e.id === item.eventId);
 
   const rows: [string, string, string?][] = [
-    ["Event", event?.name ?? "General", event && `/events/${event.id}`],
+    ["Belongs to", event?.name ?? "General inventory", event ? `/events/${event.id}` : "/general"],
     ["Location", item.location],
     ["Quantity", String(item.quantity)],
     ["Category", item.category],
@@ -22,7 +22,7 @@ export default async function ItemPage({ params }: PageProps<"/items/[id]">) {
 
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-6">
-      {event ? <BackLink href={`/events/${event.id}`} label={event.name} /> : <BackLink />}
+      {event ? <BackLink href={`/events/${event.id}`} label={event.name} /> : <BackLink href="/general" label="General inventory" />}
       <div className="grid gap-6 md:grid-cols-2 md:gap-10">
         <div className="relative aspect-square overflow-hidden rounded-2xl border border-line bg-surface">
           <ItemImage image={item.image} name={item.name} sizes="(min-width:768px) 450px, 100vw" priority />
@@ -30,7 +30,7 @@ export default async function ItemPage({ params }: PageProps<"/items/[id]">) {
 
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
-            <StockBadge quantity={item.quantity} />
+            {item.quantity === 0 && <StockBadge quantity={0} />}
             <h1 className="text-3xl font-semibold tracking-tight">{item.name}</h1>
             {item.description && <p className="text-[17px] text-muted">{item.description}</p>}
           </div>

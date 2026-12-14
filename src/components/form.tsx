@@ -92,7 +92,7 @@ export function PhotoField({ current }: { current: string | null | undefined }) 
             Remove
           </button>
         )}
-        <p className="text-[13px] text-muted">JPG, PNG, WebP or GIF, up to 10 MB</p>
+        <p className="text-[13px] text-muted">Up to 10 MB</p>
       </div>
       <input type="hidden" name="removeImage" value={removed ? "1" : ""} />
     </div>

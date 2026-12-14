@@ -1,26 +1,31 @@
-import { photoUrl } from "@/lib/photo";
 import Image from "next/image";
 import Link from "next/link";
-import { formatDate } from "@/lib/format";
-import type { Event } from "@/lib/store";
+import { photoUrl } from "@/lib/photo";
 
-export default function EventCard({ event, items, units }: { event: Event; items: number; units: number }) {
+type Props = { href: string; title: string; eyebrow?: string; items: number; image?: string | null; logo?: boolean };
+
+/** Card for an event (or the General inventory) on the dashboard. */
+export default function EventCard({ href, title, eyebrow, items, image, logo }: Props) {
   return (
     <Link
-      href={`/events/${event.id}`}
+      href={href}
       className="card group relative flex aspect-[16/10] flex-col justify-end overflow-hidden transition-colors hover:border-gold/50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
     >
-      {event.image ? (
-        <Image src={photoUrl(event.image)} alt="" fill sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" className="object-cover" />
+      {image ? (
+        <>
+          <Image src={photoUrl(image)} alt="" fill sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" className="object-cover" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+        </>
       ) : (
-        // No cover: logo-style ember → leaf glow
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_90%_at_0%_0%,rgb(224_96_27/0.45),transparent_60%),radial-gradient(80%_90%_at_100%_100%,rgb(76_191_46/0.4),transparent_60%)]" />
+        <div aria-hidden className="bg-glow absolute inset-0" />
       )}
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-      <div className="relative flex flex-col gap-1 p-4 sm:p-5">
-        {event.date && <span className="text-[13px] font-medium text-gold">{formatDate(event.date)}</span>}
-        <h3 className="text-xl font-semibold tracking-tight text-white">{event.name}</h3>
-        <span className="text-[13px] text-white/75">{items} {items === 1 ? "item" : "items"} · {units} units</span>
+      {logo && (
+        <Image src="/fsc-logo.png" alt="" width={120} height={120} className="absolute -right-4 -top-4 size-28 rounded-full opacity-25" />
+      )}
+      <div className={`relative flex flex-col gap-0.5 p-4 sm:p-5 ${image ? "text-white" : ""}`}>
+        {eyebrow && <span className={`text-[13px] font-medium ${image ? "text-white/85" : "text-gold"}`}>{eyebrow}</span>}
+        <h3 className="text-xl font-semibold tracking-tight">{title}</h3>
+        <span className={`text-[13px] ${image ? "text-white/75" : "text-muted"}`}>{items} {items === 1 ? "item" : "items"}</span>
       </div>
     </Link>
   );

@@ -6,12 +6,16 @@ import { getDb } from "@/lib/store";
 export default async function NewItemPage({ searchParams }: PageProps<"/items/new">) {
   const { event } = await searchParams;
   const { items, events } = await getDb();
-  const preset = events.find((e) => e.id === event);
+  const found = events.find((e) => e.id === event);
+  // Where the user came from: an event, the General inventory, or nowhere specific.
+  const from = found
+    ? { id: found.id, name: found.name, href: `/events/${found.id}` }
+    : event === "general" ? { id: "", name: "General inventory", href: "/general" } : null;
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
-      {preset ? <BackLink href={`/events/${preset.id}`} label={preset.name} /> : <BackLink />}
-      <h1 className="text-3xl font-semibold tracking-tight">Add item{preset && <span className="text-muted"> to {preset.name}</span>}</h1>
-      <ItemForm eventId={preset?.id} events={events} categories={unique(items.map((i) => i.category))} locations={unique(items.map((i) => i.location))} />
+      {from ? <BackLink href={from.href} label={from.name} /> : <BackLink />}
+      <h1 className="text-3xl font-semibold tracking-tight">Add item{from && <span className="text-muted"> to {from.name}</span>}</h1>
+      <ItemForm eventId={from?.id} cancelHref={from?.href} events={events} categories={unique(items.map((i) => i.category))} locations={unique(items.map((i) => i.location))} />
     </div>
   );
 }

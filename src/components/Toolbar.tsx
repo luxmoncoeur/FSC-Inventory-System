@@ -28,7 +28,7 @@ export default function Toolbar({ query, basePath, categories, locations, events
   }, [q]);
 
   const selects: { key: keyof Query; label: string; all: string; value?: string; options: string[][] }[] = [
-    ...(events ? [{ key: "event" as const, label: "Event", all: "All events", value: query.event, options: [["general", "General (no event)"], ...events.map((e) => [e.id, e.name])] }] : []),
+    ...(events ? [{ key: "event" as const, label: "Event", all: "All events", value: query.event, options: [["general", "General inventory"], ...events.map((e) => [e.id, e.name])] }] : []),
     { key: "category", label: "Category", all: "All categories", value: query.category, options: categories.map((c) => [c, c]) },
     { key: "location", label: "Location", all: "All locations", value: query.location, options: locations.map((l) => [l, l]) },
     { key: "stock", label: "Stock", all: "Any stock", value: query.stock, options: [["in", "In stock"], ["out", "Out of stock"]] },

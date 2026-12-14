@@ -86,7 +86,7 @@ export async function deleteItem(id: string) {
   const { data } = await sb.from("items").delete().eq("id", id).select("image, event_id").maybeSingle();
   await deleteImage(data?.image ?? null);
   revalidatePath("/", "layout");
-  redirect(data?.event_id ? `/events/${data.event_id}` : "/inventory");
+  redirect(data?.event_id ? `/events/${data.event_id}` : "/general");
 }
 
 export async function saveEvent(id: string | null, _prev: FormState, fd: FormData): Promise<FormState> {

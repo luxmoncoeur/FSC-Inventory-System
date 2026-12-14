@@ -5,9 +5,9 @@ import { saveItem } from "@/app/actions";
 import type { Event, Item } from "@/lib/store";
 import { Field, Form, PhotoField, Section } from "./form";
 
-type Props = { item?: Item; eventId?: string | null; events: Event[]; categories: string[]; locations: string[] };
+type Props = { item?: Item; eventId?: string | null; cancelHref?: string; events: Event[]; categories: string[]; locations: string[] };
 
-export default function ItemForm({ item, eventId, events, categories, locations }: Props) {
+export default function ItemForm({ item, eventId, cancelHref, events, categories, locations }: Props) {
   const [qty, setQty] = useState(String(item?.quantity ?? 1));
   const step = (d: number) => setQty(String(Math.max(0, (parseInt(qty) || 0) + d)));
   const defaultEvent = item ? item.eventId ?? "" : eventId ?? "";
@@ -15,7 +15,7 @@ export default function ItemForm({ item, eventId, events, categories, locations 
   return (
     <Form
       action={saveItem.bind(null, item?.id ?? null)}
-      cancelHref={item ? `/items/${item.id}` : defaultEvent ? `/events/${defaultEvent}` : "/inventory"}
+      cancelHref={item ? `/items/${item.id}` : cancelHref ?? "/inventory"}
       submitLabel={item ? "Save changes" : "Add item"}
     >
       <Section title="Photo">
@@ -37,12 +37,12 @@ export default function ItemForm({ item, eventId, events, categories, locations 
             <StepButton label="Increase quantity" onClick={() => step(1)}>+</StepButton>
           </div>
         </Field>
-        <Field label="Short description" hint="Up to 160 characters">
+        <Field label="Short description">
           <input name="description" maxLength={160} defaultValue={item?.description} placeholder="What it is, size, color…" className="field" />
         </Field>
-        <Field label="Event" hint="Leave as General if it isn’t for a specific event">
+        <Field label="Belongs to">
           <select name="eventId" defaultValue={defaultEvent} className="field cursor-pointer">
-            <option value="">General (no event)</option>
+            <option value="">General inventory</option>
             {events.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}
           </select>
         </Field>

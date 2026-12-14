@@ -9,7 +9,8 @@ type Result = { key: string; label: string; sub?: string; href: string; group: s
 
 const ACTIONS: Result[] = [
   { key: "a-dash", label: "Go to Dashboard", href: "/", group: "Actions" },
-  { key: "a-inv", label: "Go to Inventory", href: "/inventory", group: "Actions" },
+  { key: "a-inv", label: "Go to All inventory", href: "/inventory", group: "Actions" },
+  { key: "a-gen", label: "Go to General inventory", href: "/general", group: "Actions" },
   { key: "a-add", label: "Add item", href: "/items/new", group: "Actions" },
   { key: "a-event", label: "New event", href: "/events/new", group: "Actions" },
   { key: "a-out", label: "Show out of stock", href: "/inventory?stock=out", group: "Actions" },
@@ -51,7 +52,7 @@ export default function CommandMenu() {
     ...filterItems(db.items, { q }).items.slice(0, 7).map((i) => ({
       key: i.id,
       label: i.name,
-      sub: [i.location, (i.eventId && eventName[i.eventId]) || "General", i.quantity === 0 ? "Out of stock" : `Qty ${i.quantity}`].join(" · "),
+      sub: [i.location, (i.eventId && eventName[i.eventId]) || "General inventory", i.quantity === 0 ? "Out of stock" : `Qty ${i.quantity}`].join(" · "),
       href: `/items/${i.id}`,
       group: term ? "Items" : "Recent items",
     })),

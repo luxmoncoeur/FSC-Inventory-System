@@ -21,7 +21,7 @@ export default function EventForm({ event }: { event?: Event }) {
         <Field label="Date">
           <input name="date" type="date" defaultValue={event?.date} className="field" />
         </Field>
-        <Field label="Description" hint="Up to 300 characters">
+        <Field label="Description">
           <textarea name="description" rows={3} maxLength={300} defaultValue={event?.description} placeholder="What the event is about" className="field h-auto resize-y py-3" />
         </Field>
       </Section>

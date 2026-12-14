@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { TabBar, TopNav } from "@/components/Nav";
 import CommandMenu from "@/components/CommandMenu";
+import ThemeToggle from "@/components/ThemeToggle";
 import { signOut } from "@/app/actions";
 import { supabase } from "@/lib/supabase";
 import "./globals.css";
@@ -13,7 +14,19 @@ export const metadata: Metadata = {
   icons: { icon: "/fsc-logo.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#0b0906", viewportFit: "cover" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f4ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0906" },
+  ],
+  viewportFit: "cover",
+};
+
+// Applies a saved light/dark choice before first paint (no flash of the wrong theme).
+const themeScript = `try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}`;
+function Head() {
+  return <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>;
+}
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const { data } = await (await supabase()).auth.getClaims();
@@ -21,12 +34,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // Signed out: only the login page renders (proxy.ts redirects everything else there).
   if (!data?.claims)
     return (
-      <html lang="en" className="h-full antialiased">
+      <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+        <Head />
         <body className="min-h-full font-sans"><main className="mx-auto max-w-6xl px-4 py-10">{children}</main></body>
       </html>
     );
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+        <Head />
       <body className="min-h-full font-sans">
         <header className="sticky top-0 z-20 border-b border-line bg-bg/75 backdrop-blur-xl">
           <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
@@ -40,6 +55,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <TopNav />
             <div className="ml-auto flex items-center gap-2">
               <CommandMenu />
+              <ThemeToggle />
               <form action={signOut}>
                 <button type="submit" title={`Signed in as ${email}. Sign out`} aria-label="Sign out" className="flex size-10 items-center justify-center rounded-full border border-line bg-surface/70 text-muted transition-colors hover:text-ink">
                   <svg aria-hidden width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3" /></svg>

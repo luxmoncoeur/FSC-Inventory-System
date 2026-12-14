@@ -1,6 +1,7 @@
 import Link from "next/link";
 import EventCard from "@/components/EventCard";
 import ItemImage from "@/components/ItemImage";
+import { formatDate } from "@/lib/format";
 import { getDb, type Item } from "@/lib/store";
 
 export const dynamic = "force-dynamic"; // live counts
@@ -18,41 +19,29 @@ export default async function Dashboard() {
 
   return (
     <div className="flex flex-col gap-10">
-      <section>
-        <p className="text-sm font-medium text-muted">Dashboard</p>
-        <h1 className="text-brand mt-1 text-4xl font-bold tracking-tight sm:text-5xl">FAITH Student Council</h1>
-        <p className="mt-2 text-muted">General inventory and event supplies<span className="hidden md:inline"> · press <kbd className="rounded-md border border-line px-1.5 py-0.5 text-xs">⌘K</kbd> to search</span></p>
-      </section>
+      <h1 className="text-brand text-4xl font-bold tracking-tight sm:text-5xl">Dashboard</h1>
 
       {items.length > 0 && (
         <section aria-label="Summary" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          <Stat label="Events" value={events.length} href="/#events" />
+          <Stat label="Events" value={events.length} href="/#inventories" />
           <Stat label="Items" value={items.length} href="/inventory" />
           <Stat label="Total units" value={units} href="/inventory" />
           <Stat label="Out of stock" value={out.length} href="/inventory?stock=out" warn={out.length > 0} />
         </section>
       )}
 
-      <section id="events" aria-labelledby="events-h" className="scroll-mt-24">
+      <section id="inventories" aria-labelledby="inv-h" className="scroll-mt-24">
         <div className="mb-3 flex items-baseline justify-between">
-          <h2 id="events-h" className="text-xl font-semibold tracking-tight">Events</h2>
+          <h2 id="inv-h" className="text-xl font-semibold tracking-tight">Inventories</h2>
           <Link href="/events/new" className="text-sm font-medium text-accent hover:underline">New event</Link>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-          {sortedEvents.map((e) => {
-            const own = items.filter((i) => i.eventId === e.id);
-            return <li key={e.id}><EventCard event={e} items={own.length} units={own.reduce((n, i) => n + i.quantity, 0)} /></li>;
-          })}
-          <li>
-            <Link
-              href="/inventory?event=general"
-              className="card flex aspect-[16/10] flex-col justify-end gap-1 p-4 transition-colors hover:border-gold/50 sm:p-5"
-            >
-              <span className="text-[13px] font-medium text-muted">Not tied to an event</span>
-              <span className="text-xl font-semibold tracking-tight">General inventory</span>
-              <span className="text-[13px] text-muted">{general.length} {general.length === 1 ? "item" : "items"} · {general.reduce((n, i) => n + i.quantity, 0)} units</span>
-            </Link>
-          </li>
+          <li><EventCard href="/general" title="General inventory" eyebrow="Council-owned" items={general.length} logo /></li>
+          {sortedEvents.map((e) => (
+            <li key={e.id}>
+              <EventCard href={`/events/${e.id}`} title={e.name} eyebrow={formatDate(e.date) || "Event"} items={items.filter((i) => i.eventId === e.id).length} image={e.image} />
+            </li>
+          ))}
           <li>
             <Link
               href="/events/new"
@@ -68,8 +57,7 @@ export default async function Dashboard() {
       {items.length === 0 ? (
         <div className="card flex flex-col items-center gap-3 px-6 py-16 text-center">
           <p className="text-xl font-semibold">No items yet</p>
-          <p className="max-w-sm text-muted">Open an event and add its items, or add general items not tied to any event.</p>
-          <Link href="/items/new" className="btn btn-primary mt-2">Add item</Link>
+          <Link href="/items/new" className="btn btn-primary mt-1">Add item</Link>
         </div>
       ) : (
         <>
@@ -89,13 +77,11 @@ export default async function Dashboard() {
 }
 
 function groupBy(items: Item[], key: (i: Item) => string) {
-  const map = new Map<string, { items: number; units: number }>();
+  const map = new Map<string, number>();
   for (const i of items) {
-    const g = map.get(key(i)) ?? { items: 0, units: 0 };
-    g.items++; g.units += i.quantity;
-    map.set(key(i), g);
+    map.set(key(i), (map.get(key(i)) ?? 0) + 1);
   }
-  return [...map].map(([name, g]) => ({ name, ...g })).sort((a, b) => b.items - a.items || a.name.localeCompare(b.name));
+  return [...map].map(([name, items]) => ({ name, items })).sort((a, b) => b.items - a.items || a.name.localeCompare(b.name));
 }
 
 function Stat({ label, value, href, warn }: { label: string; value: number; href: string; warn?: boolean }) {
@@ -112,14 +98,13 @@ function Stat({ label, value, href, warn }: { label: string; value: number; href
   );
 }
 
-function Breakdown({ title, rows, param }: { title: string; rows: { name: string; items: number; units: number }[]; param: string }) {
+function Breakdown({ title, rows, param }: { title: string; rows: { name: string; items: number }[]; param: string }) {
   const top = rows.slice(0, 6);
   const max = Math.max(...top.map((r) => r.items));
   return (
     <div className="card p-4 sm:p-5">
       <div className="mb-3 flex items-baseline justify-between">
         <h2 className="font-semibold">{title}</h2>
-        <span className="text-[13px] text-muted">items · units</span>
       </div>
       <ul className="flex flex-col">
         {top.map((r) => (
@@ -130,7 +115,7 @@ function Breakdown({ title, rows, param }: { title: string; rows: { name: string
             >
               <span className="flex items-baseline justify-between gap-3 text-[15px]">
                 <span className="truncate">{r.name}</span>
-                <span className="shrink-0 tabular-nums text-muted"><span className="font-medium text-ink">{r.items}</span> · {r.units}</span>
+                <span className="shrink-0 tabular-nums text-muted">{r.items}</span>
               </span>
               <span className="h-1.5 rounded-full bg-line/60">
                 <span className="block h-full rounded-full bg-accent" style={{ width: `${(r.items / max) * 100}%` }} />

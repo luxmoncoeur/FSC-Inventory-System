@@ -18,7 +18,7 @@ const TABS = [
 function useActive() {
   const path = usePathname();
   return (href: string) =>
-    href === "/" ? path === "/" || path.startsWith("/events")
+    href === "/" ? path === "/" || path.startsWith("/events") || path === "/general"
     : href === "/items/new" ? path === "/items/new"
     : path.startsWith("/inventory") || (path.startsWith("/items/") && path !== "/items/new"); // viewing an item = inside Inventory
 }
