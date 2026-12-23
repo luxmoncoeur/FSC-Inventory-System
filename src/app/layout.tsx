@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
+import { Inter } from "next/font/google";
 import Link from "next/link";
 import { TabBar, TopNav } from "@/components/Nav";
 import CommandMenu from "@/components/CommandMenu";
@@ -7,6 +8,10 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { signOut } from "@/app/actions";
 import { supabase } from "@/lib/supabase";
 import "./globals.css";
+
+// Inter (self-hosted webfont, close to Apple's SF Pro): same Apple-like look on iOS, Android and desktop.
+const inter = Inter({ subsets: ["latin"], axes: ["opsz"], variable: "--font-inter" });
+const fonts = inter.variable;
 
 export const metadata: Metadata = {
   title: "FSC Inventory · FAITH Student Council",
@@ -34,13 +39,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // Signed out: only the login page renders (proxy.ts redirects everything else there).
   if (!data?.claims)
     return (
-      <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <html lang="en" className={`h-full antialiased ${fonts}`} suppressHydrationWarning>
         <Head />
         <body className="min-h-full font-sans"><main className="mx-auto max-w-6xl px-4 py-10">{children}</main></body>
       </html>
     );
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+    <html lang="en" className={`h-full antialiased ${fonts}`} suppressHydrationWarning>
         <Head />
       <body className="min-h-full font-sans">
         <header className="sticky top-0 z-20 border-b border-line bg-bg/75 backdrop-blur-xl">
@@ -48,8 +53,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/" className="flex min-w-0 items-center gap-2.5" aria-label="FSC Inventory, go to dashboard">
               <Image src="/fsc-logo.png" alt="" width={36} height={36} className="size-9 shrink-0 rounded-full ring-1 ring-gold/40" priority />
               <span className="flex min-w-0 flex-col leading-tight">
-                <span className="truncate text-[15px] font-semibold tracking-tight">FSC Inventory</span>
-                <span className="truncate text-xs text-muted">FAITH Student Council</span>
+                <span className="display truncate text-[21px]">FSC Inventory</span>
+                <span className="eyebrow truncate text-muted">FAITH Student Council</span>
               </span>
             </Link>
             <TopNav />

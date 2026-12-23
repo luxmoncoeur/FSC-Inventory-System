@@ -6,7 +6,7 @@ export default async function InventoryPage({ searchParams }: PageProps<"/invent
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">All inventory</h1>
+        <h1 className="display text-5xl sm:text-6xl">All inventory</h1>
         <p className="mt-1 text-muted">
           {items.length} {items.length === 1 ? "item" : "items"}
         </p>

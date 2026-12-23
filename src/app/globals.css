@@ -36,12 +36,18 @@
   --color-gold: var(--gold);
   --color-ember: var(--ember);
   --color-danger: var(--danger);
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: var(--font-sans);
 }
 
 body {
   background: var(--bg);
   color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -57,8 +63,19 @@ body::before {
     radial-gradient(55rem 40rem at 110% 115%, color-mix(in srgb, #2fa82a var(--glow), transparent), transparent 70%);
 }
 
+/* Stop Android Chrome from auto-enlarging text ("font boosting"). */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* appearance: none strips the OS-drawn chrome (Android Material arrows/spinners/clear ×, iOS chevrons) so fields look identical everywhere. */
 @utility field {
   @apply w-full h-11 rounded-xl border border-line bg-surface px-3.5 text-[15px] text-ink placeholder:text-muted outline-none transition-colors focus:border-accent focus:ring-4 focus:ring-accent/15;
+  appearance: none;
+  &:is(select) {
+    padding-right: 2.25rem;
+    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%238a8377' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E") no-repeat right 0.85rem center;
+  }
+  &::-webkit-inner-spin-button, &::-webkit-outer-spin-button, &::-webkit-search-cancel-button { appearance: none; margin: 0; }
+  &::-webkit-date-and-time-value { text-align: left; } /* iOS centers dates */
 }
 
 @utility btn {
@@ -100,4 +117,19 @@ body::before {
   background:
     radial-gradient(80% 90% at 0% 0%, color-mix(in srgb, var(--ember) 32%, transparent), transparent 60%),
     radial-gradient(80% 90% at 100% 100%, color-mix(in srgb, #4cbf2e 28%, transparent), transparent 60%);
+}
+
+/* Type blueprint — display: bold tight titles (pages, heroes, big numbers). eyebrow: small caps-style labels above/beside them. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: -0.03em; /* SF Pro Display-style tight headline tracking */
+  line-height: 1.05;
+}
+@utility eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.3;
 }

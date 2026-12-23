@@ -12,7 +12,7 @@ export default async function EditItemPage({ params }: PageProps<"/items/[id]/ed
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
       <BackLink href={`/items/${id}`} label={item.name} />
-      <h1 className="text-3xl font-semibold tracking-tight">Edit item</h1>
+      <h1 className="display text-5xl">Edit item</h1>
       <ItemForm item={item} events={events} categories={unique(items.map((i) => i.category))} locations={unique(items.map((i) => i.location))} />
     </div>
   );

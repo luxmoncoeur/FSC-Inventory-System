@@ -18,8 +18,8 @@ export default function CollectionHero({ eyebrow, title, description, image, log
       {logo && <Image src="/fsc-logo.png" alt="" width={160} height={160} className="absolute -right-6 -top-6 size-40 rounded-full opacity-20" />}
       <div className="relative flex flex-col gap-5 p-5 sm:p-8 md:flex-row md:items-end md:justify-between">
         <div className="max-w-2xl">
-          {eyebrow && <p className="text-sm font-semibold text-gold">{eyebrow}</p>}
-          <h1 className="text-brand mt-1 text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
+          {eyebrow && <p className="eyebrow text-gold">{eyebrow}</p>}
+          <h1 className="text-brand display mt-2 text-5xl sm:text-7xl">{title}</h1>
           {description && <p className="mt-3 text-[15px] text-ink/85">{description}</p>}
           <p className="mt-3 text-sm text-muted">
             {items.length} {items.length === 1 ? "item" : "items"}

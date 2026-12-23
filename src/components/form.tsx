@@ -38,7 +38,7 @@ export function Form({ action: serverAction, cancelHref, submitLabel, children }
 export function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <fieldset className="flex flex-col">
-      <legend className="mb-2 px-1 text-[13px] font-semibold uppercase tracking-wide text-muted">{title}</legend>
+      <legend className="eyebrow mb-2 px-1 text-muted">{title}</legend>
       <div className="divide-y divide-line rounded-2xl border border-line bg-surface">{children}</div>
     </fieldset>
   );

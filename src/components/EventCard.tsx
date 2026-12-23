@@ -22,9 +22,9 @@ export default function EventCard({ href, title, eyebrow, items, image, logo }: 
       {logo && (
         <Image src="/fsc-logo.png" alt="" width={120} height={120} className="absolute -right-4 -top-4 size-28 rounded-full opacity-25" />
       )}
-      <div className={`relative flex flex-col gap-0.5 p-4 sm:p-5 ${image ? "text-white" : ""}`}>
-        {eyebrow && <span className={`text-[13px] font-medium ${image ? "text-white/85" : "text-gold"}`}>{eyebrow}</span>}
-        <h3 className="text-xl font-semibold tracking-tight">{title}</h3>
+      <div className={`relative flex flex-col gap-1 p-4 sm:p-5 ${image ? "text-white" : ""}`}>
+        {eyebrow && <span className={`eyebrow ${image ? "text-white/85" : "text-gold"}`}>{eyebrow}</span>}
+        <h3 className="display text-[28px]">{title}</h3>
         <span className={`text-[13px] ${image ? "text-white/75" : "text-muted"}`}>{items} {items === 1 ? "item" : "items"}</span>
       </div>
     </Link>

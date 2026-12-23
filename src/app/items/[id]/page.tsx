@@ -31,7 +31,7 @@ export default async function ItemPage({ params }: PageProps<"/items/[id]">) {
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             {item.quantity === 0 && <StockBadge quantity={0} />}
-            <h1 className="text-3xl font-semibold tracking-tight">{item.name}</h1>
+            <h1 className="display text-5xl">{item.name}</h1>
             {item.description && <p className="text-[17px] text-muted">{item.description}</p>}
           </div>
 
@@ -48,7 +48,7 @@ export default async function ItemPage({ params }: PageProps<"/items/[id]">) {
 
           {item.notes && (
             <section>
-              <h2 className="mb-2 text-sm font-semibold text-muted">Additional notes</h2>
+              <h2 className="eyebrow mb-2 text-muted">Additional notes</h2>
               <p className="whitespace-pre-wrap rounded-2xl border border-line bg-surface px-4 py-3 text-[15px] leading-relaxed">{item.notes}</p>
             </section>
           )}

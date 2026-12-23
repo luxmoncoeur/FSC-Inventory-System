@@ -9,7 +9,7 @@ export default async function EditEventPage({ params }: PageProps<"/events/[id]/
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
       <BackLink href={`/events/${event.id}`} label={event.name} />
-      <h1 className="text-3xl font-semibold tracking-tight">Edit event</h1>
+      <h1 className="display text-5xl">Edit event</h1>
       <EventForm event={event} />
     </div>
   );

@@ -18,8 +18,11 @@ export default async function Dashboard() {
   const sortedEvents = [...events].sort((a, b) => (b.date || b.createdAt).localeCompare(a.date || a.createdAt));
 
   return (
-    <div className="flex flex-col gap-10">
-      <h1 className="text-brand text-4xl font-bold tracking-tight sm:text-5xl">Dashboard</h1>
+    <div className="flex flex-col gap-12">
+      <header>
+        <p className="eyebrow text-gold">FAITH Student Council</p>
+        <h1 className="text-brand display mt-2 text-5xl sm:text-7xl">Dashboard</h1>
+      </header>
 
       {items.length > 0 && (
         <section aria-label="Summary" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
@@ -31,8 +34,8 @@ export default async function Dashboard() {
       )}
 
       <section id="inventories" aria-labelledby="inv-h" className="scroll-mt-24">
-        <div className="mb-3 flex items-baseline justify-between">
-          <h2 id="inv-h" className="text-xl font-semibold tracking-tight">Inventories</h2>
+        <div className="mb-4 flex items-baseline justify-between">
+          <h2 id="inv-h" className="display text-3xl">Inventories</h2>
           <Link href="/events/new" className="text-sm font-medium text-accent hover:underline">New event</Link>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
@@ -61,12 +64,12 @@ export default async function Dashboard() {
         </div>
       ) : (
         <>
-          <section className="grid gap-4 lg:grid-cols-2">
+          <section className="grid gap-4 sm:gap-5 lg:grid-cols-2">
             <Breakdown title="By location" rows={byLocation} param="location" />
             <Breakdown title="By category" rows={byCategory} param="category" />
           </section>
 
-          <section className="grid gap-4 lg:grid-cols-2">
+          <section className="grid gap-4 sm:gap-5 lg:grid-cols-2">
             <ItemList title="Recently updated" items={recent} href="/inventory" empty="" />
             <ItemList title="Out of stock" items={out.slice(0, 5)} href="/inventory?stock=out" empty="Everything is in stock." />
           </section>
@@ -86,14 +89,14 @@ function groupBy(items: Item[], key: (i: Item) => string) {
 
 function Stat({ label, value, href, warn }: { label: string; value: number; href: string; warn?: boolean }) {
   return (
-    <Link href={href} className="card flex flex-col gap-1 p-4 transition-colors hover:border-gold/40 sm:p-5">
-      <span className="flex items-center gap-1.5 text-[13px] font-medium text-muted">
+    <Link href={href} className="card flex flex-col gap-2 p-4 transition-colors hover:border-gold/40 sm:p-5">
+      <span className="eyebrow flex items-center gap-1.5 text-muted">
         {warn && (
           <svg aria-hidden width="13" height="13" viewBox="0 0 16 16" className="text-danger"><path d="M8 1.5 15 14H1L8 1.5Z" fill="currentColor" /><path d="M8 6v3.5M8 11.5v.5" stroke="#0b0906" strokeWidth="1.6" strokeLinecap="round" /></svg>
         )}
         {label}
       </span>
-      <span className="text-3xl font-semibold tabular-nums tracking-tight sm:text-4xl">{value.toLocaleString()}</span>
+      <span className="display text-5xl tabular-nums sm:text-6xl">{value.toLocaleString()}</span>
     </Link>
   );
 }
@@ -102,9 +105,9 @@ function Breakdown({ title, rows, param }: { title: string; rows: { name: string
   const top = rows.slice(0, 6);
   const max = Math.max(...top.map((r) => r.items));
   return (
-    <div className="card p-4 sm:p-5">
+    <div className="card p-5 sm:p-6">
       <div className="mb-3 flex items-baseline justify-between">
-        <h2 className="font-semibold">{title}</h2>
+        <h2 className="eyebrow text-muted">{title}</h2>
       </div>
       <ul className="flex flex-col">
         {top.map((r) => (
@@ -131,9 +134,9 @@ function Breakdown({ title, rows, param }: { title: string; rows: { name: string
 
 function ItemList({ title, items, href, empty }: { title: string; items: Item[]; href: string; empty: string }) {
   return (
-    <div className="card p-4 sm:p-5">
+    <div className="card p-5 sm:p-6">
       <div className="mb-2 flex items-baseline justify-between">
-        <h2 className="font-semibold">{title}</h2>
+        <h2 className="eyebrow text-muted">{title}</h2>
         <Link href={href} className="text-sm font-medium text-accent hover:underline">See all</Link>
       </div>
       {items.length === 0 ? (

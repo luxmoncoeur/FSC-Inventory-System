@@ -14,7 +14,7 @@ export default async function NewItemPage({ searchParams }: PageProps<"/items/ne
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4">
       {from ? <BackLink href={from.href} label={from.name} /> : <BackLink />}
-      <h1 className="text-3xl font-semibold tracking-tight">Add item{from && <span className="text-muted"> to {from.name}</span>}</h1>
+      <h1 className="display text-5xl">Add item{from && <span className="text-muted"> to {from.name}</span>}</h1>
       <ItemForm eventId={from?.id} cancelHref={from?.href} events={events} categories={unique(items.map((i) => i.category))} locations={unique(items.map((i) => i.location))} />
     </div>
   );
