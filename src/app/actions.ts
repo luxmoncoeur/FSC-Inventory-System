@@ -114,6 +114,37 @@ export async function deleteEvent(id: string) {
   redirect("/");
 }
 
+export async function setItemStatus(id: string, status: string) {
+  const sb = await supabase();
+  // Not touching updated_at: a status click shouldn't reshuffle the newest-first list.
+  const { error } = await sb.from("items").update({ status: String(status).trim().slice(0, 60) }).eq("id", id);
+  if (error) throw new Error("Couldn’t update the status. Please try again.");
+  revalidatePath("/", "layout");
+}
+
+export async function addTodo(eventId: string, fd: FormData) {
+  const todo = text(fd, "text", 200);
+  if (!todo) return;
+  const sb = await supabase();
+  const { error } = await sb.from("todos").insert({ event_id: eventId, text: todo });
+  if (error) throw new Error("Couldn’t update the to-do list. Please try again.");
+  revalidatePath(`/events/${eventId}`);
+}
+
+export async function toggleTodo(eventId: string, id: string, done: boolean) {
+  const sb = await supabase();
+  const { error } = await sb.from("todos").update({ done }).eq("id", id);
+  if (error) throw new Error("Couldn’t update the to-do list. Please try again.");
+  revalidatePath(`/events/${eventId}`);
+}
+
+export async function deleteTodo(eventId: string, id: string) {
+  const sb = await supabase();
+  const { error } = await sb.from("todos").delete().eq("id", id);
+  if (error) throw new Error("Couldn’t update the to-do list. Please try again.");
+  revalidatePath(`/events/${eventId}`);
+}
+
 export async function signIn(_prev: FormState, fd: FormData): Promise<FormState> {
   const email = text(fd, "email", 200);
   const password = String(fd.get("password") ?? "");

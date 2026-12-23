@@ -2,7 +2,7 @@ import type { Item } from "./store";
 
 export const PAGE_SIZE = 12;
 
-export type Query = { q?: string; event?: string; category?: string; location?: string; stock?: string; page?: string };
+export type Query = { q?: string; event?: string; category?: string; location?: string; stock?: string; page?: string; view?: string };
 
 export function filterItems(items: Item[], query: Query) {
   const terms = (query.q ?? "").toLowerCase().split(/\s+/).filter(Boolean);
@@ -14,7 +14,7 @@ export function filterItems(items: Item[], query: Query) {
       if (query.stock === "in" && i.quantity === 0) return false;
       if (query.stock === "out" && i.quantity > 0) return false;
       // Global search: every word must appear somewhere in the item.
-      const hay = [i.name, i.category, i.location, i.description, i.notes].join(" ").toLowerCase();
+      const hay = [i.name, i.category, i.location, i.description, i.notes, i.status].join(" ").toLowerCase();
       return terms.every((t) => hay.includes(t));
     })
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));

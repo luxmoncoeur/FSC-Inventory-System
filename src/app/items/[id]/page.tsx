@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import ItemImage, { StockBadge } from "@/components/ItemImage";
 import DeleteButton from "@/components/DeleteButton";
 import BackLink from "@/components/BackLink";
+import StatusSelect from "@/components/StatusSelect";
 import { deleteItem } from "@/app/actions";
 import { getDb } from "@/lib/store";
 
@@ -36,6 +37,10 @@ export default async function ItemPage({ params }: PageProps<"/items/[id]">) {
           </div>
 
           <dl className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+            <div className="flex items-center justify-between gap-4 px-4 py-2.5 text-[15px]">
+              <dt className="text-muted">Status</dt>
+              <dd><StatusSelect id={item.id} status={item.status} /></dd>
+            </div>
             {rows.filter(([, v]) => v).map(([k, v, href]) => (
               <div key={k} className="flex justify-between gap-4 px-4 py-3 text-[15px]">
                 <dt className="text-muted">{k}</dt>

@@ -10,6 +10,7 @@ export type Item = {
   quantity: number;
   description: string;
   notes: string;
+  status: string; // "" = none; e.g. TO BUY, HAVE, COMPLETE
   image: string | null; // object name in the "photos" bucket
   eventId?: string | null; // null = general inventory
   updatedAt: string;
@@ -34,18 +35,18 @@ export const IMAGE_TYPES: Record<string, string> = {
 };
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 
-type ItemRow = { id: string; name: string; category: string; location: string; quantity: number; description: string; notes: string; image: string | null; event_id: string | null; updated_at: string };
+type ItemRow = { id: string; name: string; category: string; location: string; quantity: number; description: string; notes: string; status: string; image: string | null; event_id: string | null; updated_at: string };
 type EventRow = { id: string; name: string; date: string | null; description: string; image: string | null; created_at: string };
 
 const toItem = (r: ItemRow): Item => ({
   id: r.id, name: r.name, category: r.category, location: r.location, quantity: r.quantity,
-  description: r.description, notes: r.notes, image: r.image, eventId: r.event_id, updatedAt: r.updated_at,
+  description: r.description, notes: r.notes, status: r.status, image: r.image, eventId: r.event_id, updatedAt: r.updated_at,
 });
 const toEvent = (r: EventRow): Event => ({
   id: r.id, name: r.name, date: r.date ?? "", description: r.description, image: r.image, createdAt: r.created_at,
 });
 
-export const itemRow = (i: Omit<Item, "id" | "image" | "updatedAt">) => ({
+export const itemRow = (i: Omit<Item, "id" | "image" | "updatedAt" | "status">) => ({
   name: i.name, category: i.category, location: i.location, quantity: i.quantity,
   description: i.description, notes: i.notes, event_id: i.eventId ?? null,
 });
@@ -90,4 +91,11 @@ export async function deleteImage(name: string | null) {
   if (!name) return;
   const sb = await supabase();
   await sb.storage.from("photos").remove([name]); // best effort: an orphaned photo is harmless
+}
+
+export type Todo = { id: string; text: string; done: boolean };
+
+export async function getTodos(eventId: string): Promise<Todo[]> {
+  const sb = await supabase();
+  return check(await sb.from("todos").select("id, text, done").eq("event_id", eventId).order("created_at"));
 }
