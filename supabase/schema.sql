@@ -45,6 +45,9 @@ create policy "members can do everything" on public.events for all to authentica
 create policy "members can do everything" on public.items for all to authenticated using (true) with check (true);
 create policy "members can do everything" on public.todos for all to authenticated using (true) with check (true);
 
+-- Live updates between devices (Realtime follows the same policies as above).
+alter publication supabase_realtime add table public.events, public.items, public.todos;
+
 -- Photos: public-read bucket (file names are random UUIDs), only signed-in users can upload/delete.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('photos', 'photos', true, 10485760, array['image/jpeg', 'image/png', 'image/webp', 'image/gif']);

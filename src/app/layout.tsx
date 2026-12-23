@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import Link from "next/link";
 import { TabBar, TopNav } from "@/components/Nav";
 import CommandMenu from "@/components/CommandMenu";
+import LiveRefresh from "@/components/LiveRefresh";
 import ThemeToggle from "@/components/ThemeToggle";
 import { signOut } from "@/app/actions";
 import { supabase } from "@/lib/supabase";
@@ -75,6 +76,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         <main className="mx-auto max-w-6xl px-4 pb-28 pt-6 sm:px-6 sm:pt-10 md:pb-16">{children}</main>
         <TabBar />
+        <LiveRefresh />
       </body>
     </html>
   );
