@@ -17,6 +17,7 @@ test("search matches notes, all words required, case-insensitive", () => {
 test("filters combine", () => {
   const r = filterItems(items, { category: "Tech", location: "Gym", stock: "out" });
   assert.ok(r.items.every((i) => i.category === "Tech" && i.location === "Gym" && i.quantity === 0));
+  assert.deepEqual(r.ids, ["30"]); // "select all" never reaches filtered-out items
   assert.equal(r.total, 1); // only 30 is even, divisible by 3 and by 5
 });
 
@@ -30,5 +31,6 @@ test("pagination clamps and sorts newest first", () => {
   const r = filterItems(items, { page: "99" });
   assert.equal(r.pages, Math.ceil(30 / PAGE_SIZE));
   assert.equal(r.page, r.pages);
+  assert.equal(r.ids.length, 30); // "select all" covers every page
   assert.equal(filterItems(items, { page: "abc" }).items[0].id, "30");
 });

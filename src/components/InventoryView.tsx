@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BulkDelete, { SelectItem } from "@/components/BulkDelete";
 import Toolbar from "@/components/Toolbar";
 import ItemImage, { StockBadge } from "@/components/ItemImage";
 import StatusSelect from "@/components/StatusSelect";
@@ -21,7 +22,7 @@ type Props = {
 
 /** Searchable, filterable, paginated item grid shared by /inventory and /events/[id]. */
 export default function InventoryView({ all, query, basePath, addHref, events }: Props) {
-  const { items, total, page, pages } = filterItems(all, query);
+  const { items, ids, total, page, pages } = filterItems(all, query);
   const filtered = Boolean(query.q || query.event || query.category || query.location || query.stock);
   const eventName = events && Object.fromEntries(events.map((e) => [e.id, e.name]));
 
@@ -88,10 +89,11 @@ export default function InventoryView({ all, query, basePath, addHref, events }:
           )}
         </div>
       ) : (
-        view === "list" ? (
+        <BulkDelete ids={ids}>{view === "list" ? (
           <ul className="card flex flex-col divide-y divide-line overflow-hidden">
             {items.map((item) => (
               <li key={item.id} className="flex items-center gap-3 px-3 py-2.5 sm:px-4">
+                <SelectItem id={item.id} name={item.name} className="-mx-2" />
                 <Link href={`/items/${item.id}`} className="group flex min-w-0 flex-1 items-center gap-3">
                   <span className="relative size-12 shrink-0 overflow-hidden rounded-lg border border-line">
                     <ItemImage image={item.image} name={item.name} sizes="48px" />
@@ -113,7 +115,8 @@ export default function InventoryView({ all, query, basePath, addHref, events }:
         ) : (
           <ul className={view === "lg" ? "grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3" : "grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4"}>
             {items.map((item, idx) => (
-              <li key={item.id} className="card flex flex-col overflow-hidden transition-colors hover:border-gold/40">
+              <li key={item.id} className="card relative flex flex-col overflow-hidden transition-colors hover:border-gold/40">
+                <SelectItem id={item.id} name={item.name} className="absolute left-2 top-2 z-10 rounded-xl border border-line bg-surface/90" />
                 <Link href={`/items/${item.id}`} className="group flex flex-1 flex-col focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/25">
                   <div className="relative aspect-[4/3]">
                     <ItemImage
@@ -146,7 +149,7 @@ export default function InventoryView({ all, query, basePath, addHref, events }:
               </li>
             ))}
           </ul>
-        )
+        )}</BulkDelete>
       )}
 
       {pages > 1 && (

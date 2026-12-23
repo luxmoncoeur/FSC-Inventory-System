@@ -89,6 +89,21 @@ export async function deleteItem(id: string) {
   redirect(data?.event_id ? `/events/${data.event_id}` : "/general");
 }
 
+/** Deletes many items at once. Returns an error message, or null when all are gone. */
+export async function deleteItems(ids: string[]): Promise<string | null> {
+  if (!Array.isArray(ids) || !ids.every((id) => typeof id === "string")) return "Couldn’t delete the items.";
+  const sb = await supabase();
+  let failed = false;
+  // 100 at a time: the ids travel in the request URL, which has a length limit.
+  for (let i = 0; i < ids.length && !failed; i += 100) {
+    const { data, error } = await sb.from("items").delete().in("id", ids.slice(i, i + 100)).select("image");
+    if (error) failed = true;
+    else await deleteImage(...data.map((r) => r.image));
+  }
+  revalidatePath("/", "layout");
+  return failed ? "Some items couldn’t be deleted. Please try again." : null;
+}
+
 export async function saveEvent(id: string | null, _prev: FormState, fd: FormData): Promise<FormState> {
   const name = text(fd, "name", 100);
   const date = text(fd, "date", 10);
