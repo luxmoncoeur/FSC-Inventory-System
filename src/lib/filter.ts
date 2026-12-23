@@ -21,7 +21,7 @@ export function filterItems(items: Item[], query: Query) {
 
   const pages = Math.max(1, Math.ceil(matched.length / PAGE_SIZE));
   const page = Math.min(pages, Math.max(1, parseInt(query.page ?? "1") || 1));
-  return { total: matched.length, page, pages, items: matched.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) };
+  return { total: matched.length, ids: matched.map((i) => i.id), page, pages, items: matched.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) };
 }
 
 export const unique = (values: string[]) =>

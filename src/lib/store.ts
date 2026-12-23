@@ -87,10 +87,11 @@ export async function saveImage(file: File): Promise<string> {
   return name;
 }
 
-export async function deleteImage(name: string | null) {
-  if (!name) return;
+export async function deleteImage(...images: (string | null)[]) {
+  const names = images.filter((n) => n !== null);
+  if (!names.length) return;
   const sb = await supabase();
-  await sb.storage.from("photos").remove([name]); // best effort: an orphaned photo is harmless
+  await sb.storage.from("photos").remove(names); // best effort: an orphaned photo is harmless
 }
 
 export type Todo = { id: string; text: string; done: boolean };
