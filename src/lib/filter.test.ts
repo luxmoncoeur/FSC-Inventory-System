@@ -4,7 +4,7 @@ import { filterItems, PAGE_SIZE } from "./filter.ts";
 
 const mk = (n: number, over = {}) => ({
   id: String(n), name: `Item ${n}`, category: n % 2 ? "Decor" : "Tech", location: n % 3 ? "Office" : "Gym",
-  quantity: n % 5, description: "", notes: n === 7 ? "borrowed by Ana" : "", image: null,
+  quantity: n % 5, description: "", notes: n === 7 ? "borrowed by Ana" : "", status: "", image: null,
   updatedAt: new Date(2026, 0, n).toISOString(), ...over,
 });
 const items = Array.from({ length: 30 }, (_, i) => mk(i + 1));

@@ -5,14 +5,16 @@ import BackLink from "@/components/BackLink";
 import CollectionHero from "@/components/CollectionHero";
 import DeleteButton from "@/components/DeleteButton";
 import InventoryView, { readQuery } from "@/components/InventoryView";
+import TodoList from "@/components/TodoList";
 import { formatDate } from "@/lib/format";
-import { getDb } from "@/lib/store";
+import { getDb, getTodos } from "@/lib/store";
 
 export default async function EventPage({ params, searchParams }: PageProps<"/events/[id]">) {
   const { id } = await params;
   const { events, items } = await getDb();
   const event = events.find((e) => e.id === id);
   if (!event) notFound();
+  const todos = await getTodos(id);
   const scoped = items.filter((i) => i.eventId === id);
 
   return (
@@ -26,6 +28,7 @@ export default async function EventPage({ params, searchParams }: PageProps<"/ev
           confirmText={`Delete the event “${event.name}”? Its ${scoped.length} items will be kept and moved to General.`}
         />
       </CollectionHero>
+      <TodoList eventId={event.id} todos={todos} />
       <InventoryView all={scoped} query={readQuery(await searchParams)} basePath={`/events/${event.id}`} addHref={`/items/new?event=${event.id}`} />
     </div>
   );
